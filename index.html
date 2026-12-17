@@ -82,11 +82,6 @@
   .foot{ text-align:center; margin-top:38px; font-size:13px; color:var(--ink-soft); line-height:2; }
   .foot .fmark{ font-family:"Cormorant Garamond",serif; font-style:italic; font-size:16px; color:var(--accent); }
   .draftnote{ text-align:center; font-size:11px; color:#b3aca3; margin-top:18px; line-height:1.9; }
-  .guide > summary{ list-style:none; cursor:pointer; text-align:center; font-size:13px; font-weight:600; color:var(--accent);
-    background:var(--card); border:1px solid var(--line); border-radius:999px; padding:13px 18px; box-shadow:0 8px 20px -16px rgba(58,150,191,.4); }
-  .guide > summary::-webkit-details-marker{ display:none; }
-  .guide > summary::after{ content:"　▾"; color:var(--ink-soft); }
-  .guide[open] > summary::after{ content:"　▴"; }
   .guide-body{ margin-top:4px; }
 </style>
 </head>
@@ -117,9 +112,9 @@
       <div class="caution">※大切なお願い　記録（運動時間・ダイアリーなど）は、<b>開いた場所ごと</b>に保存されます。「ホーム画面に追加」したアプリと、Safari（ブラウザ）で開いたものでは、<b>記録が別々</b>になります。いつも<b>同じ開き方</b>で使ってくださいね</div>
     </div>
 
-    <!-- ② 説明（使い方・折りたたみ） -->
+    <!-- ② 説明（使い方・はじめから表示） -->
     <div class="sec"><span class="no">2</span><span class="st">使い方</span></div>
-    <details class="guide"><summary>各お部屋の説明をひらく（タップ）</summary>
+    <div class="guide">
     <div class="guide-body">
 
     <div class="room" style="--rc:#c46b72">
@@ -182,7 +177,7 @@
     </div>
 
     </div>
-    </details>
+    </div>
 
 
     <div class="foot"><span class="fmark">Be Grace</span><br>本来の自分に還る場所🤍</div>
