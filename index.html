@@ -184,52 +184,9 @@
     </div>
     </details>
 
-    <!-- ③ 申し込み -->
-    <div class="sec"><span class="no">3</span><span class="st">無料個別サポート</span></div>
-    <div class="panel">
-      <p>会員サイトやアプリは、見るだけではなく、日常の中で使い続けることで、少しずつ変化につながっていきます
-        <span class="q">「どこから使えばいい？」<br>「私には何が合っている？」<br>「一緒に使い方を確認してほしい」</span>
-        そんな時は、個別Zoomで一緒に見ていきましょう 必要だと感じたタイミングで、いつでもお気軽に。</p>
-      <div id="formArea">
-        <div class="field"><label for="f_name">お名前</label><input type="text" id="f_name" placeholder="例：なお" /></div>
-        <div class="field">
-          <label>ご希望日時</label>
-          <div class="kibou"><span class="kl">第1希望</span><input type="text" id="f_k1" placeholder="例：7月8日（火）10:00〜12:00" /></div>
-          <div class="kibou"><span class="kl">第2希望</span><input type="text" id="f_k2" placeholder="例：7月10日（木）20:00以降" /></div>
-          <div class="kibou"><span class="kl">第3希望</span><input type="text" id="f_k3" placeholder="例：土日の午前中　など" /></div>
-          <div class="hint">※だいたいのご希望で大丈夫です（受付：10〜21時／水曜はお休み）</div>
-        </div>
-        <div class="field"><label for="f_msg">ひとこと・ご質問 <span class="opt">（任意）</span></label>
-          <textarea id="f_msg" placeholder="聞いてみたいことや、今の状態・気になっていることなど、自由にご記入ください。"></textarea></div>
-        <button class="submit" id="submitBtn">申し込む</button>
-        <div class="form-note">※送信後、なおから日程調整のご連絡をさせていただきます</div>
-      </div>
-      <div class="thanks" id="thanks">
-        <div class="big">お申し込み、ありがとうございます🤍</div>
-        <p>たしかに受け取りました。このあと、なおから日程調整のご連絡をさせていただきます</p>
-      </div>
-    </div>
 
     <div class="foot"><span class="fmark">Be Grace</span><br>本来の自分に還る場所🤍</div>
   </div>
 
-<script>
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwgcIrNCpjRZMeB069gP9xD5MM0pzHrhCMXfYXR6Q_Mcs1AtCrlZZ8bUJnj1ez2MdrFoA/exec";
-  var btn = document.getElementById("submitBtn");
-  btn.addEventListener("click", function(){
-    var name=document.getElementById("f_name").value.trim();
-    var k1=document.getElementById("f_k1").value.trim();
-    var k2=document.getElementById("f_k2").value.trim();
-    var k3=document.getElementById("f_k3").value.trim();
-    var msg=document.getElementById("f_msg").value.trim();
-    if(!name){ alert("お名前を入れてくださいね"); return; }
-    if(!k1){ alert("第1希望の日時を入れてくださいね"); return; }
-    btn.disabled=true; btn.textContent="送信中…";
-    var data={name:name,kibou1:k1,kibou2:k2,kibou3:k3,message:msg,at:new Date().toLocaleString("ja-JP")};
-    function done(){ document.getElementById("formArea").style.display="none"; document.getElementById("thanks").style.display="block"; }
-    if(!ENDPOINT){ alert("（下書き：送信先はこれから設定します）\n\nお名前: "+name+"\n第1希望: "+k1+"\n第2希望: "+(k2||"なし")+"\n第3希望: "+(k3||"なし")+"\nひとこと: "+(msg||"なし")); btn.disabled=false; btn.textContent="申し込む"; return; }
-    fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)}).then(done).catch(done);
-  });
-</script>
 </body>
 </html>
